@@ -128,7 +128,7 @@ const Header = {
                 </a>
               </div>
             </li>
-
+            <li><a href="/blog" class="nav-link">Blog</a></li>
             <li><a href="/#how-it-works" class="nav-link">How It Works</a></li>
           </ul>
         </nav>
@@ -176,7 +176,7 @@ const Header = {
                 <li><a href="/minesweeper-unblocked">Minesweeper Unblocked</a></li>
               </ul>
             </li>
-
+            <li><a href="/blog">Blog</a></li>
             <li><a href="/#how-it-works">How It Works</a></li>
           </ul>
         </div>

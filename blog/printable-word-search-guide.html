@@ -73,6 +73,25 @@
   </main>
   <div id="footer-mount"></div>
   <script src="/js/header.js"></script>
-  <script src="/js/footer.js"></script>
+<script src="/js/footer.js"></script>
+<script>
+  (function () {
+    const headerMount = document.getElementById('header-mount');
+    if (headerMount && window.Header) {
+      headerMount.innerHTML = window.Header.render();
+      if (typeof window.Header.init === 'function') {
+        window.Header.init();
+      }
+    }
+
+    const footerMount = document.getElementById('footer-mount');
+    if (footerMount && window.Footer) {
+      footerMount.innerHTML = window.Footer.render();
+      if (typeof window.Footer.init === 'function') {
+        window.Footer.init();
+      }
+    }
+  })();
+</script>
 </body>
 </html>

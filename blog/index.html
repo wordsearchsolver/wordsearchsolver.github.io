@@ -34,10 +34,29 @@
     <p>One in-depth guide for every tool and game on the site: how each one works, how to get the most from it, and the puzzle techniques behind it.</p></header>
     <div class="rel-grid blog-grid"><a class="rel-card" href="/blog/word-search-solver-guide"><img src="/blog/images/word-search-solver-guide.png" alt="Letter grid with a diagonal hidden word highlighted, illustrating the Word Search Solver guide" width="1200" height="630" loading="lazy"><span class="rel-kind">Tool guide</span><h2>Word Search Solver Guide: Find Every Hidden Word Fast</h2><p>Learn how to use a free word search solver to find hidden words in all 8 directions, check answer keys and get better at puzzles. Step-by-step guide.</p></a><a class="rel-card" href="/blog/crossword-solver-guide"><img src="/blog/images/crossword-solver-guide.png" alt="Crossword grid with black squares and highlighted letters spelling an answer, illustrating the Crossword Solver guide" width="1200" height="630" loading="lazy"><span class="rel-kind">Tool guide</span><h2>Crossword Solver Guide: Crack Any Clue With Letter Patterns</h2><p>Stuck on a crossword answer? Learn how pattern matching, must-contain and must-exclude filters help you finish any grid with our free crossword solver.</p></a><a class="rel-card" href="/blog/anagram-solver-guide"><img src="/blog/images/anagram-solver-guide.png" alt="Letter tiles spelling LISTEN rearranged into SILENT, illustrating the Anagram Solver guide" width="1200" height="630" loading="lazy"><span class="rel-kind">Tool guide</span><h2>Anagram Solver Guide: Unscramble Letters Into Words</h2><p>Unscramble any set of letters with our free anagram solver. Learn exact and sub-anagram modes, length filters and Scrabble strategies to score higher.</p></a><a class="rel-card" href="/blog/word-search-generator-guide"><img src="/blog/images/word-search-generator-guide.png" alt="Puzzle grid with a highlighted word and a find-these-words list, illustrating the Word Search Generator guide" width="1200" height="630" loading="lazy"><span class="rel-kind">Tool guide</span><h2>Word Search Generator Guide: Make Custom Puzzles in Minutes</h2><p>Create printable word search puzzles with your own words. Learn grid sizes, difficulty levels and design tips for classrooms, parties and puzzle books.</p></a><a class="rel-card" href="/blog/word-scramble-generator-guide"><img src="/blog/images/word-scramble-generator-guide.png" alt="Scrambled letter tiles being rearranged into the word PLANET, illustrating the Word Scramble Generator guide" width="1200" height="630" loading="lazy"><span class="rel-kind">Tool guide</span><h2>Word Scramble Generator Guide: Create Jumble Puzzles Fast</h2><p>Turn any word list into a printable jumble puzzle. Learn the three difficulty levels, answer toggle and classroom tips for our free word scramble generator.</p></a><a class="rel-card" href="/blog/printable-word-search-guide"><img src="/blog/images/printable-word-search-guide.png" alt="Printable word search worksheet with a highlighted answer row and a PDF plus key badge, illustrating the printable word search guide" width="1200" height="630" loading="lazy"><span class="rel-kind">Tool guide</span><h2>Printable Word Search Guide: Make Worksheets With Answer Keys</h2><p>Create printable word search puzzles with answer keys and save them as PDF. Learn templates, paper sizes and layout tips for classrooms and activity books.</p></a><a class="rel-card" href="/blog/random-word-generator-guide"><img src="/blog/images/random-word-generator-guide.png" alt="Three word cards reading breeze, lantern and quartz beside a question mark, illustrating the Random Word Generator guide" width="1200" height="630" loading="lazy"><span class="rel-kind">Tool guide</span><h2>Random Word Generator Guide: 10 Creative Ways to Use It</h2><p>Generate random English words by length, category or starting letter. Ten ideas for writing prompts, vocabulary practice, word games and puzzle making.</p></a><a class="rel-card" href="/blog/connections-unlimited-guide"><img src="/blog/images/connections-unlimited-guide.png" alt="Four by four grid of words in yellow, green, blue and purple groups, illustrating the Connections Unlimited game guide" width="1200" height="630" loading="lazy"><span class="rel-kind">Game guide</span><h2>Connections Unlimited Guide: Rules, Tips and Strategy</h2><p>Learn how to play Connections Unlimited, the free word grouping game. Rules, color-coded difficulty, hints, undo and strategies to find all four groups.</p></a><a class="rel-card" href="/blog/2048-cupcakes-guide"><img src="/blog/images/2048-cupcakes-guide.png" alt="Four tiles of cupcakes numbered 2, 8, 64 and 2048 on a puzzle board, illustrating the 2048 Cupcakes game guide" width="1200" height="630" loading="lazy"><span class="rel-kind">Game guide</span><h2>2048 Cupcakes Guide: Strategy to Reach the 2048 Cupcake</h2><p>Master 2048 Cupcakes with proven strategies: corner method, snake pattern, undo tips and mobile swipe advice. Play the sweet merge game free online.</p></a></div>
   </main>
-  <div id="footer-mount"></div>
-  <script src="/js/header.js"></script>
-  <script src="/js/footer.js"></script>
+  <div id="footer-mount"></div>  
   <script src="js/app.js"></script>
   <script src="js/appp.js"></script>
+  <script src="/js/header.js"></script>
+<script src="/js/footer.js"></script>
+<script>
+  (function () {
+    const headerMount = document.getElementById('header-mount');
+    if (headerMount && window.Header) {
+      headerMount.innerHTML = window.Header.render();
+      if (typeof window.Header.init === 'function') {
+        window.Header.init();
+      }
+    }
+
+    const footerMount = document.getElementById('footer-mount');
+    if (footerMount && window.Footer) {
+      footerMount.innerHTML = window.Footer.render();
+      if (typeof window.Footer.init === 'function') {
+        window.Footer.init();
+      }
+    }
+  })();
+</script>
 </body>
 </html>

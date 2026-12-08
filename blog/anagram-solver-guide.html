@@ -71,7 +71,27 @@
     <section class="related" aria-labelledby="related-h"><h2 id="related-h">Related posts</h2><div class="rel-grid"><a class="rel-card" href="/blog/word-scramble-generator-guide"><img src="/blog/images/word-scramble-generator-guide.png" alt="Scrambled letter tiles being rearranged into the word PLANET, illustrating the Word Scramble Generator guide" width="1200" height="630" loading="lazy"><span class="rel-kind">Tool</span><h3>Word Scramble Generator Guide: Create Jumble Puzzles Fast</h3><p>Turn any word list into a printable jumble puzzle. Learn the three difficulty levels, answer toggle and classroom tips for our free word scramble generator.</p></a><a class="rel-card" href="/blog/crossword-solver-guide"><img src="/blog/images/crossword-solver-guide.png" alt="Crossword grid with black squares and highlighted letters spelling an answer, illustrating the Crossword Solver guide" width="1200" height="630" loading="lazy"><span class="rel-kind">Tool</span><h3>Crossword Solver Guide: Crack Any Clue With Letter Patterns</h3><p>Stuck on a crossword answer? Learn how pattern matching, must-contain and must-exclude filters help you finish any grid with our free crossword solver.</p></a><a class="rel-card" href="/blog/random-word-generator-guide"><img src="/blog/images/random-word-generator-guide.png" alt="Three word cards reading breeze, lantern and quartz beside a question mark, illustrating the Random Word Generator guide" width="1200" height="630" loading="lazy"><span class="rel-kind">Tool</span><h3>Random Word Generator Guide: 10 Creative Ways to Use It</h3><p>Generate random English words by length, category or starting letter. Ten ideas for writing prompts, vocabulary practice, word games and puzzle making.</p></a></div></section>
   </main>
   <div id="footer-mount"></div>
-  <script src="/js/header.js"></script>
-  <script src="/js/footer.js"></script>
+  
+<script src="/js/header.js"></script>
+<script src="/js/footer.js"></script>
+<script>
+  (function () {
+    const headerMount = document.getElementById('header-mount');
+    if (headerMount && window.Header) {
+      headerMount.innerHTML = window.Header.render();
+      if (typeof window.Header.init === 'function') {
+        window.Header.init();
+      }
+    }
+
+    const footerMount = document.getElementById('footer-mount');
+    if (footerMount && window.Footer) {
+      footerMount.innerHTML = window.Footer.render();
+      if (typeof window.Footer.init === 'function') {
+        window.Footer.init();
+      }
+    }
+  })();
+</script>
 </body>
 </html>

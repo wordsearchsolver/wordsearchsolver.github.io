@@ -1,0 +1,44 @@
+# Word Search Solver
+
+> Free online tools for word puzzles: solve word searches, create printable puzzles, find anagrams, solve crosswords and Wordle, generate random words, and play classic games. All tools run client-side in the browser with no accounts or data collection.
+
+## Core Tools
+
+- [Word Search Solver](https://wordsearchsolver.github.io/): Paste a letter grid and word list to instantly find every hidden word with highlights, coordinates, and all 8 directions.
+- [Word Search Generator](https://wordsearchsolver.github.io/word-search-generator): Create custom word search puzzles from any word list, with adjustable size and difficulty.
+- [Printable Word Search](https://wordsearchsolver.github.io/printable-word-search): Generate printable word search worksheets with answer keys, ready for PDF or paper.
+- [Crossword Solver](https://wordsearchsolver.github.io/crossword-solver): Solve crossword clues with pattern matching, must-contain, and must-exclude letter filters.
+- [Anagram Solver](https://wordsearchsolver.github.io/anagram-solver): Unscramble letters into valid words and find anagrams of any length.
+- [Wordle Solver](https://wordsearchsolver.github.io/wordle-solver): Get smart Wordle guesses and remaining possibilities based on green, yellow, and gray feedback.
+- [Word Scramble Generator](https://wordsearchsolver.github.io/word-scramble-generator): Create word scramble puzzles and worksheets from custom word lists.
+- [Random Word Generator](https://wordsearchsolver.github.io/random-word-generator): Generate random words by length, category, or count for puzzles, writing, and games.
+- [Word Counter](https://wordsearchsolver.github.io/word-counter): Count words, characters, sentences, and paragraphs in any text.
+
+## Games
+
+- [Connections Unblocked](https://wordsearchsolver.github.io/connections-unblocked): Play the Connections word grouping game unblocked.
+- [Hangman Unblocked](https://wordsearchsolver.github.io/hangman-unblocked): Classic Hangman word guessing game.
+- [Snake Unblocked](https://wordsearchsolver.github.io/snake-unblocked): Classic Snake game.
+- [Minesweeper Unblocked](https://wordsearchsolver.github.io/minesweeper-unblocked): Classic Minesweeper.
+- [2048 Cupcakes](https://wordsearchsolver.github.io/2048-cupcakes): 2048-style puzzle with a cupcake theme.
+
+## Guides & Blog
+
+- [Blog](https://wordsearchsolver.github.io/blog/): Guides and tips for all the word tools and games.
+- [Word Search Solver Guide](https://wordsearchsolver.github.io/blog/word-search-solver-guide): How to format grids, search all 8 directions, and use the solver as a learning tool.
+- [Crossword Solver Guide](https://wordsearchsolver.github.io/blog/crossword-solver-guide): Pattern matching and letter filters for crossword clues.
+- [Anagram Solver Guide](https://wordsearchsolver.github.io/blog/anagram-solver-guide): How to find anagrams and unscramble letters effectively.
+- [Word Search Generator Guide](https://wordsearchsolver.github.io/blog/word-search-generator-guide): Create custom printable word search puzzles.
+- [Printable Word Search Guide](https://wordsearchsolver.github.io/blog/printable-word-search-guide): Design worksheets with answer keys for classrooms and activities.
+- [Word Scramble Generator Guide](https://wordsearchsolver.github.io/blog/word-scramble-generator-guide): Build word scramble puzzles and worksheets.
+- [Random Word Generator Guide](https://wordsearchsolver.github.io/blog/random-word-generator-guide): Generate word lists by length or theme.
+- [Connections Unlimited Guide](https://wordsearchsolver.github.io/blog/connections-unlimited-guide): Tips and strategies for the Connections game.
+- [2048 Cupcakes Guide](https://wordsearchsolver.github.io/blog/2048-cupcakes-guide): How to play and improve at the cupcake 2048 variant.
+
+## About
+
+- [About](https://wordsearchsolver.github.io/about): Mission, privacy approach, and who the tools are built for.
+- [Contact](https://wordsearchsolver.github.io/contact): Get in touch.
+- [Privacy Policy](https://wordsearchsolver.github.io/privacy): Privacy details (client-side tools, no personal data collection).
+- [Terms of Service](https://wordsearchsolver.github.io/terms): Terms of use.
+- [Disclaimer](https://wordsearchsolver.github.io/disclaimer): Site disclaimer.

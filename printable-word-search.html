@@ -228,6 +228,8 @@
 @media (max-width: 600px) {
   .grid-3, .steps-timeline { grid-template-columns: 1fr; }
 }
+    #preview-grid .pvc { background: #fffaf4; color: #2d3436; border: 1px solid #e8d9c4; }
+#preview-grid .pvc.w { background: rgba(167,139,250,0.15); color: #7c3aed; border-color: rgba(167,139,250,0.3); }
   </style>
 </head>
 <body>
@@ -368,7 +370,7 @@ LETTERS</textarea>
         </div>
 
         <!-- Quick Stats -->
-        <div class="grid-3 fade-in" style="margin-top:24px;" id="print-stats" style="display:none;">
+        <div class="grid-3 fade-in" id="print-stats" style="margin-top:24px;display:none;">
           <div class="card" style="text-align:center;padding:20px;"><div style="font-size:1.6rem;font-weight:800;color:#a78bfa;font-family:var(--font-display);" id="ps-words">0</div><div style="font-size:0.8rem;color:var(--text-muted);">Words Hidden</div></div>
           <div class="card" style="text-align:center;padding:20px;"><div style="font-size:1.6rem;font-weight:800;color:var(--accent);font-family:var(--font-display);" id="ps-cells">0</div><div style="font-size:0.8rem;color:var(--text-muted);">Total Cells</div></div>
           <div class="card" style="text-align:center;padding:20px;"><div style="font-size:1.6rem;font-weight:800;color:var(--accent-3);font-family:var(--font-display);">PDF</div><div style="font-size:0.8rem;color:var(--text-muted);">Export Ready</div></div>

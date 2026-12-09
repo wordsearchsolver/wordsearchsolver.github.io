@@ -56,6 +56,13 @@ const Header = {
                     <small>Create custom printable puzzles</small>
                   </span>
                 </a>
+                <a href="/printable-word-search" role="menuitem">
+                  <span class="menu-icon">🖨️</span>
+                  <span class="menu-text">
+                    <strong>Printable Word Search</strong>
+                    <small>Print puzzles with answer keys</small>
+                  </span>
+                </a>
                 <a href="/word-scramble-generator" role="menuitem">
                   <span class="menu-icon">🔀</span>
                   <span class="menu-text">
@@ -157,6 +164,7 @@ const Header = {
                 <li><a href="/crossword-solver">Crossword Solver</a></li>
                 <li><a href="/anagram-solver">Anagram Solver</a></li>
                 <li><a href="/word-search-generator">Word Search Generator</a></li>
+                <li><a href="/printable-word-search">Printable Word Search</a></li>
                 <li><a href="/word-scramble-generator">Word Scramble Generator</a></li>
                 <li><a href="/wordle-solver">Wordle Solver</a></li>
                 <li><a href="/word-counter">Word Counter</a></li>

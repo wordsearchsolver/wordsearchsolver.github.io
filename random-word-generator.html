@@ -45,6 +45,30 @@
   <link rel="stylesheet" href="/css/random-word.css">
   <link rel="stylesheet" href="/css/styles.css">
   <style>
+    /* ===== FALLBACK TOKENS (in case external CSS is missing) ===== */
+    :root {
+      --bg-card: #ffffff;
+      --bg-secondary: #f7f5ff;
+      --bg-primary: #fffaf4;
+      --accent: #a78bfa;
+      --accent-warm: #f59e0b;
+      --accent-2: #22d3ee;
+      --accent-3: #34d399;
+      --text-primary: #1a1a2e;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --border-hover: #c4b5fd;
+      --radius: 14px;
+      --radius-lg: 24px;
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-body: 'DM Sans', sans-serif;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --glow: 0 0 24px rgba(167, 139, 250, 0.25);
+    }
+
+    /* ===== RWG APP STYLES ===== */
     .rw-app { display: grid; grid-template-columns: 320px 1fr; gap: 32px; align-items: start; }
     .rw-panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; position: sticky; top: 90px; }
     .big-word { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 800; text-align: center; padding: 40px 20px; line-height: 1.1; cursor: pointer; transition: var(--transition); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); position: relative; overflow: hidden; }
@@ -72,6 +96,136 @@
     .lp-btn.active { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.4); color: var(--accent-warm); }
     .lp-btn:hover { border-color: var(--border-hover); color: var(--text-primary); }
     @media (max-width: 1024px) { .rw-app { grid-template-columns: 1fr; } .rw-panel { position: static; } }
+
+    /* ===== MISSING UTILITY CLASSES ===== */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .badge-purple { background: rgba(167,139,250,0.15); color: #7c3aed; border: 1px solid rgba(167,139,250,0.3); }
+    .badge-cyan   { background: rgba(34,211,238,0.15); color: #0891b2; border: 1px solid rgba(34,211,238,0.3); }
+    .badge-green  { background: rgba(52,211,153,0.15); color: #059669; border: 1px solid rgba(52,211,153,0.3); }
+    .badge-amber  { background: rgba(245,158,11,0.15); color: #b45309; border: 1px solid rgba(245,158,11,0.3); }
+
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+    .icon-purple { background: rgba(167,139,250,0.15); }
+    .icon-cyan   { background: rgba(34,211,238,0.15); }
+    .icon-green  { background: rgba(52,211,153,0.15); }
+    .icon-amber  { background: rgba(245,158,11,0.15); }
+
+    /* ===== MISSING LAYOUT CLASSES ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 80px 24px; position: relative; }
+    .section-sm { padding: 40px 24px; }
+    .section-anchor { scroll-margin-top: 90px; }
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-header h2 { font-size: clamp(26px, 3.5vw, 40px); margin: 12px 0; }
+    .section-header p { color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 50px;
+      background: rgba(245,158,11,0.1);
+      color: #b45309;
+      border: 1px solid rgba(245,158,11,0.2);
+      margin-bottom: 8px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 50px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: all var(--transition); border: none;
+    }
+    .btn-lg { padding: 14px 32px; font-size: 16px; }
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+    .btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--border-hover); color: var(--text-primary); }
+    .btn-secondary { background: transparent; color: var(--text-secondary); border: 2px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent-warm); color: var(--accent-warm); }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(34,211,238,0.08));
+      border: 1px solid rgba(245,158,11,0.2);
+      border-radius: var(--radius-lg);
+      padding: 60px 40px;
+    }
+    .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .steps-timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .step-item { text-align: center; }
+    .step-item .step-num {
+      width: 44px; height: 44px; margin: 0 auto 12px;
+      border-radius: 50%; border: 2px solid; background: white;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px;
+    }
+    .step-item h3 { font-size: 16px; margin-bottom: 6px; }
+    .step-item p { font-size: 13px; color: var(--text-secondary); }
+
+    /* FAQ styling (if missing) */
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+    .faq-question {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 16px 20px; font-weight: 600; font-size: 15px;
+      background: none; text-align: left; color: var(--text-primary);
+    }
+    .faq-question .faq-icon { font-size: 20px; transition: transform 0.3s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer { display: none; padding: 0 20px 16px; font-size: 14px; color: var(--text-secondary); }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* Toast */
+    .toast-container { position: fixed; top: 90px; right: 24px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; }
+    .toast { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 18px; font-size: 14px; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .toast.success { border-left: 4px solid #10b981; }
+    .toast.error { border-left: 4px solid #ef4444; }
+
+    /* Form controls */
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .form-input, .form-textarea, .form-select {
+      width: 100%; padding: 10px 12px; font-family: inherit; font-size: 14px;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: var(--bg-card); color: var(--text-primary);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* Range slider */
+    .range-wrapper { display: flex; align-items: center; gap: 12px; }
+    .range-wrapper input[type="range"] { flex: 1; accent-color: var(--accent-warm); }
+    .range-val { font-family: var(--font-mono); font-weight: 700; color: var(--accent-warm); min-width: 32px; text-align: right; }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .grid-3, .grid-4, .steps-timeline { grid-template-columns: 1fr 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .grid-3, .grid-4, .steps-timeline { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -286,6 +440,7 @@
 <script>
 const RWG = {
   selectedLetter: 'any', selectedCat: 'all', savedWords: [], wordList450k: [],
+  currentPool: [], currentBigWord: '',
   CATEGORIES: {
     all: ['APPLE','BRAVE','CLOUD','DELTA','EAGLE','FLAME','GRACE','HAPPY','INDEX','JUMBO','KNEEL','LEMON','MAGIC','NIGHT','OCEAN','PIANO','QUEST','RIVER','SOLAR','TIGER','ULTRA','VIVID','WATER','XENON','YACHT','ZEBRA','CRISP','DAILY','ELDER','FROST','GLOBE','HOUSE','IVORY','JOINT','KNIFE','LIGHT','MOUNT','NOBLE','ORBIT','PRIME','QUEEN','RAPID','STONE','TRUST','UNION','VALOR','WHOLE','EXTRA','YOUNG','BASIC','CHAIN','DREAM','EMPTY','FIXED','GREAT','HEAVY','IDEAL','JUDGE','KNOWN','LARGE','MAJOR','NORTH','OFTEN','PLACE','QUIET','ROUGH','SMALL','THICK','UPPER','VALID','WASTE','EXACT','YIELD','ZEROS','ABOUT','BELOW','CATCH','DRIVE','EARLY','FAITH','GIANT','HONOR','IMAGE','JEWEL','KNOCK','LOCAL','MODEL','NERVE','OTHER','PANEL','ROYAL','SHARE','TOWER','UNDER','VOICE','WORLD','CROSS','FORCE','GUARD','HEART','INPUT','LEVEL','METAL','NOVEL','OFFER','POWER','SUGAR','THINK','ULTRA','VALUE','WRITE'],
     animals: ['TIGER','EAGLE','SHARK','PANDA','COBRA','BISON','HYENA','MOOSE','HIPPO','LLAMA','ZEBRA','RHINO','OTTER','VIPER','CRANE','STORK','BISON','DINGO','FINCH','GECKO','HERON','IGUANA','JACKAL','KOALA','LEMUR','MAMBA','NEWT','OKAPI','PUFFIN','QUAIL','RAVEN','SLOTH','TAPIR','URIAL','VOLE','WOMBAT','XENOPS','YABBY','ZORILLA'],
@@ -360,7 +515,7 @@ const RWG = {
   },
 
   generateOne() {
-    const pool = this.currentPool || this.getPool();
+    const pool = this.currentPool.length ? this.currentPool : this.getPool();
     if (!pool.length) return;
     const word = pool[Math.floor(Math.random() * pool.length)];
     const el = document.getElementById('big-word-text');
@@ -421,18 +576,35 @@ const RWG = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  HeaderComponent.init(); FooterComponent.init();
+  // Safely initialize header/footer components if available
+  if (window.HeaderComponent && typeof HeaderComponent.init === 'function') HeaderComponent.init();
+  if (window.FooterComponent && typeof FooterComponent.init === 'function') FooterComponent.init();
+
   // Try to load sessionStorage words from RWG
   const storedWords = sessionStorage.getItem('rwg_words');
-  if (storedWords) { document.getElementById('words-list-input') && (document.getElementById('words-list-input').value = storedWords); sessionStorage.removeItem('rwg_words'); }
+  const wordsInput = document.getElementById('words-list-input');
+  if (storedWords && wordsInput) { wordsInput.value = storedWords; sessionStorage.removeItem('rwg_words'); }
+
   // Range display
   const wc = document.getElementById('word-count');
   const wcv = document.getElementById('word-count-val');
-  if(wc&&wcv) wc.addEventListener('input', ()=>wcv.textContent=wc.value);
-  // FAQ
-  document.querySelectorAll('.faq-question').forEach(q => { q.addEventListener('click', () => { const item=q.closest('.faq-item'),isOpen=item.classList.contains('open'); document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open')); if(!isOpen) item.classList.add('open'); }); });
-  const obs = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});
-  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+  if (wc && wcv) wc.addEventListener('input', () => wcv.textContent = wc.value);
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Fade-in on scroll
+  const obs = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  }), { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
 });
 </script>
 </body>

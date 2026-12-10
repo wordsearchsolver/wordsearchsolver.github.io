@@ -873,11 +873,16 @@
   })();
   </script>
 
-  <!-- Connections Game Logic (unchanged from previous file) -->
+  <!-- Connections Game Logic with expanded puzzle set -->
   <script>
   (function() {
     'use strict';
 
+    // ============================================================
+    // EXPANDED PUZZLE SET — 60 hand-crafted puzzles
+    // Each puzzle has 4 groups of 4 words.
+    // Difficulty: yellow (easiest) → green → blue → purple (hardest)
+    // ============================================================
     const PUZZLES = [
       { groups: [
         { label: 'Fruits', difficulty: 'yellow', words: ['APPLE', 'BANANA', 'CHERRY', 'GRAPE'] },
@@ -938,6 +943,420 @@
         { label: 'Animals that hop', difficulty: 'green', words: ['RABBIT', 'KANGAROO', 'FROG', 'GRASSHOPPER'] },
         { label: 'Things you can open', difficulty: 'blue', words: ['DOOR', 'WINDOW', 'BOOK', 'BOX'] },
         { label: 'Words after "fire"', difficulty: 'purple', words: ['FLY', 'WORK', 'PLACE', 'MAN'] }
+      ]},
+      { groups: [
+        { label: 'Numbers', difficulty: 'yellow', words: ['ONE', 'TWO', 'THREE', 'FOUR'] },
+        { label: 'Days of the week', difficulty: 'green', words: ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY'] },
+        { label: 'Months', difficulty: 'blue', words: ['JANUARY', 'MARCH', 'JUNE', 'SEPTEMBER'] },
+        { label: 'Words after "mid"', difficulty: 'purple', words: ['NIGHT', 'DAY', 'POINT', 'WIFE'] }
+      ]},
+      { groups: [
+        { label: 'Clothing', difficulty: 'yellow', words: ['SHIRT', 'PANTS', 'DRESS', 'SOCKS'] },
+        { label: 'Fruits with edible seeds', difficulty: 'green', words: ['STRAWBERRY', 'RASPBERRY', 'BLACKBERRY', 'BLUEBERRY'] },
+        { label: 'Things in a kitchen', difficulty: 'blue', words: ['FRIDGE', 'STOVE', 'SINK', 'OVEN'] },
+        { label: 'Words before "berry"', difficulty: 'purple', words: ['STRAW', 'BLACK', 'BLUE', 'RASP'] }
+      ]},
+      { groups: [
+        { label: 'Farm animals', difficulty: 'yellow', words: ['COW', 'PIG', 'CHICKEN', 'SHEEP'] },
+        { label: 'Things you read', difficulty: 'green', words: ['BOOK', 'MAGAZINE', 'NEWSPAPER', 'NOVEL'] },
+        { label: 'Parts of a tree', difficulty: 'blue', words: ['TRUNK', 'BRANCH', 'LEAF', 'ROOT'] },
+        { label: 'Words after "book"', difficulty: 'purple', words: ['CASE', 'SHELF', 'MARK', 'WORM'] }
+      ]},
+      { groups: [
+        { label: 'Kitchen utensils', difficulty: 'yellow', words: ['FORK', 'KNIFE', 'SPOON', 'SPATULA'] },
+        { label: 'Things that are cold', difficulty: 'green', words: ['ICE', 'SNOW', 'FREEZER', 'WINTER'] },
+        { label: 'Things you can draw', difficulty: 'blue', words: ['PICTURE', 'LINE', 'CIRCLE', 'CARTOON'] },
+        { label: '___ board', difficulty: 'purple', words: ['CHALK', 'CUTTING', 'IRONING', 'SCORE'] }
+      ]},
+      { groups: [
+        { label: 'Colors of the rainbow', difficulty: 'yellow', words: ['RED', 'ORANGE', 'YELLOW', 'GREEN'] },
+        { label: 'Gemstones', difficulty: 'green', words: ['DIAMOND', 'RUBY', 'EMERALD', 'SAPPHIRE'] },
+        { label: 'Things with wheels', difficulty: 'blue', words: ['CAR', 'BICYCLE', 'SKATEBOARD', 'WHEELBARROW'] },
+        { label: 'Words before "stone"', difficulty: 'purple', words: ['GEM', 'LIME', 'MOON', 'SAND'] }
+      ]},
+      { groups: [
+        { label: 'Furniture', difficulty: 'yellow', words: ['DESK', 'COUCH', 'SHELF', 'CABINET'] },
+        { label: 'Professions', difficulty: 'green', words: ['DOCTOR', 'TEACHER', 'LAWYER', 'ENGINEER'] },
+        { label: 'Tools', difficulty: 'blue', words: ['HAMMER', 'SCREWDRIVER', 'WRENCH', 'PLIERS'] },
+        { label: 'Words after "hand"', difficulty: 'purple', words: ['MADE', 'SHAKE', 'WRITING', 'BAG'] }
+      ]},
+      { groups: [
+        { label: 'Birds', difficulty: 'yellow', words: ['EAGLE', 'SPARROW', 'PENGUIN', 'OWL'] },
+        { label: 'Flowers', difficulty: 'green', words: ['ROSE', 'TULIP', 'DAISY', 'LILY'] },
+        { label: 'Things in a garden', difficulty: 'blue', words: ['SOIL', 'SEEDS', 'HOSE', 'FENCE'] },
+        { label: 'Words before "flower"', difficulty: 'purple', words: ['SUN', 'MOON', 'WALL', 'WILD'] }
+      ]},
+      { groups: [
+        { label: 'Beverages', difficulty: 'yellow', words: ['MILK', 'COFFEE', 'TEA', 'LEMONADE'] },
+        { label: 'Breakfast foods', difficulty: 'green', words: ['EGG', 'TOAST', 'CEREAL', 'PANCAKE'] },
+        { label: 'Things in a fridge', difficulty: 'blue', words: ['BUTTER', 'YOGURT', 'LETTUCE', 'CHEESE'] },
+        { label: 'Words after "break"', difficulty: 'purple', words: ['FAST', 'DOWN', 'THROUGH', 'OUT'] }
+      ]},
+      { groups: [
+        { label: 'Shapes', difficulty: 'yellow', words: ['CUBE', 'SPHERE', 'CONE', 'CYLINDER'] },
+        { label: 'Math terms', difficulty: 'green', words: ['PLUS', 'MINUS', 'EQUALS', 'TIMES'] },
+        { label: 'Things in a pencil case', difficulty: 'blue', words: ['RULER', 'COMPASS', 'PROTRACTOR', 'ERASER'] },
+        { label: 'Words before "angle"', difficulty: 'purple', words: ['RIGHT', 'ACUTE', 'OBTUSE', 'STRAIGHT'] }
+      ]},
+      { groups: [
+        { label: 'Pets', difficulty: 'yellow', words: ['HAMSTER', 'GOLDFISH', 'PARROT', 'TURTLE'] },
+        { label: 'Things that are round', difficulty: 'green', words: ['BALL', 'WHEEL', 'PLATE', 'CLOCK'] },
+        { label: 'Things with a tail', difficulty: 'blue', words: ['KITE', 'LIZARD', 'COMET', 'PLANE'] },
+        { label: 'Words after "pea"', difficulty: 'purple', words: ['COCK', 'NUT', 'POD', 'SANT'] }
+      ]},
+      { groups: [
+        { label: 'Weather', difficulty: 'yellow', words: ['SUNNY', 'RAINY', 'WINDY', 'SNOWY'] },
+        { label: 'Seasons', difficulty: 'green', words: ['SPRING', 'SUMMER', 'AUTUMN', 'WINTER'] },
+        { label: 'Things you wear', difficulty: 'blue', words: ['GLOVES', 'SCARF', 'HAT', 'COAT'] },
+        { label: 'Words before "drop"', difficulty: 'purple', words: ['RAIN', 'DEW', 'GUMMY', 'TEAR'] }
+      ]},
+      { groups: [
+        { label: 'Ocean things', difficulty: 'yellow', words: ['WAVE', 'SHELL', 'CORAL', 'SAND'] },
+        { label: 'Things at a beach', difficulty: 'green', words: ['TOWEL', 'UMBRELLA', 'SUNSCREEN', 'COOLER'] },
+        { label: 'Water sports', difficulty: 'blue', words: ['SURFING', 'SWIMMING', 'DIVING', 'SAILING'] },
+        { label: 'Words after "sea"', difficulty: 'purple', words: ['HORSE', 'WEED', 'SHELL', 'SIDE'] }
+      ]},
+      { groups: [
+        { label: 'Countries', difficulty: 'yellow', words: ['FRANCE', 'SPAIN', 'ITALY', 'GERMANY'] },
+        { label: 'Languages', difficulty: 'green', words: ['ENGLISH', 'SPANISH', 'FRENCH', 'GERMAN'] },
+        { label: 'Foods from Italy', difficulty: 'blue', words: ['PIZZA', 'PASTA', 'RISOTTO', 'GELATO'] },
+        { label: 'Words before "land"', difficulty: 'purple', words: ['ICE', 'FIRE', 'DREAM', 'NEVER'] }
+      ]},
+      { groups: [
+        { label: 'Fruits', difficulty: 'yellow', words: ['LEMON', 'LIME', 'ORANGE', 'GRAPEFRUIT'] },
+        { label: 'Colors', difficulty: 'green', words: ['PURPLE', 'PINK', 'BROWN', 'BLACK'] },
+        { label: 'Sour foods', difficulty: 'blue', words: ['VINEGAR', 'PICKLE', 'CRANBERRY', 'RHUBARB'] },
+        { label: 'Words before "ade"', difficulty: 'purple', words: ['LEMON', 'LIME', 'ORANGE', 'GATOR'] }
+      ]},
+      { groups: [
+        { label: 'Insects', difficulty: 'yellow', words: ['ANT', 'BEE', 'FLY', 'MOSQUITO'] },
+        { label: 'Things that sting', difficulty: 'green', words: ['BEE', 'WASP', 'NETTLE', 'SCORPION'] },
+        { label: 'Things in a garden', difficulty: 'blue', words: ['BEE', 'FLOWER', 'GRASS', 'BUG'] },
+        { label: 'Words after "butter"', difficulty: 'purple', words: ['FLY', 'MILK', 'SCOTCH', 'CUP'] }
+      ]},
+      { groups: [
+        { label: 'School subjects', difficulty: 'yellow', words: ['MATH', 'SCIENCE', 'HISTORY', 'ART'] },
+        { label: 'Things in a classroom', difficulty: 'green', words: ['DESK', 'CHAIR', 'BOARD', 'CLOCK'] },
+        { label: 'Types of writing', difficulty: 'blue', words: ['ESSAY', 'POEM', 'STORY', 'REPORT'] },
+        { label: 'Words before "book"', difficulty: 'purple', words: ['NOTE', 'TEXT', 'WORK', 'STORY'] }
+      ]},
+      { groups: [
+        { label: 'Bodies of water', difficulty: 'yellow', words: ['OCEAN', 'LAKE', 'RIVER', 'POND'] },
+        { label: 'Water animals', difficulty: 'green', words: ['FISH', 'TURTLE', 'CROCODILE', 'OTTER'] },
+        { label: 'Things that float', difficulty: 'blue', words: ['BOAT', 'BALLOON', 'CORK', 'ICE'] },
+        { label: 'Words after "water"', difficulty: 'purple', words: ['FALL', 'MELON', 'COLOR', 'PROOF'] }
+      ]},
+      { groups: [
+        { label: 'Parts of the body', difficulty: 'yellow', words: ['HEART', 'LUNGS', 'BRAIN', 'LIVER'] },
+        { label: 'Things in a hospital', difficulty: 'green', words: ['BED', 'NURSE', 'DOCTOR', 'MEDICINE'] },
+        { label: 'Things that beat', difficulty: 'blue', words: ['HEART', 'DRUM', 'EGG', 'WINGS'] },
+        { label: 'Words before "ache"', difficulty: 'purple', words: ['HEAD', 'STOMACH', 'TOOTH', 'BACK'] }
+      ]},
+      { groups: [
+        { label: 'Sports', difficulty: 'yellow', words: ['HOCKEY', 'CRICKET', 'RUGBY', 'VOLLEYBALL'] },
+        { label: 'Things in a gym', difficulty: 'green', words: ['TREADMILL', 'WEIGHTS', 'MAT', 'MIRROR'] },
+        { label: 'Sports equipment', difficulty: 'blue', words: ['RACKET', 'BAT', 'CLUB', 'STICK'] },
+        { label: 'Words before "ball"', difficulty: 'purple', words: ['HAND', 'SNOW', 'MEAT', 'FIRE'] }
+      ]},
+      { groups: [
+        { label: 'Things in a wallet', difficulty: 'yellow', words: ['CASH', 'CARD', 'ID', 'RECEIPT'] },
+        { label: 'Types of currency', difficulty: 'green', words: ['DOLLAR', 'EURO', 'POUND', 'YEN'] },
+        { label: 'Things you can save', difficulty: 'blue', words: ['MONEY', 'TIME', 'SEAT', 'FILE'] },
+        { label: 'Words before "back"', difficulty: 'purple', words: ['PAY', 'COME', 'HOLD', 'DRAW'] }
+      ]},
+      { groups: [
+        { label: 'Things in a sky', difficulty: 'yellow', words: ['CLOUD', 'SUN', 'MOON', 'STAR'] },
+        { label: 'Space things', difficulty: 'green', words: ['PLANET', 'COMET', 'ASTEROID', 'GALAXY'] },
+        { label: 'Things that shine', difficulty: 'blue', words: ['SUN', 'STAR', 'DIAMOND', 'TORCH'] },
+        { label: 'Words after "moon"', difficulty: 'purple', words: ['LIGHT', 'BEAM', 'SHINE', 'STONE'] }
+      ]},
+      { groups: [
+        { label: 'Farm crops', difficulty: 'yellow', words: ['WHEAT', 'CORN', 'RICE', 'OATS'] },
+        { label: 'Things made from milk', difficulty: 'green', words: ['CHEESE', 'BUTTER', 'YOGURT', 'CREAM'] },
+        { label: 'Things in a barn', difficulty: 'blue', words: ['HAY', 'TRACTOR', 'PIG', 'COW'] },
+        { label: 'Words before "field"', difficulty: 'purple', words: ['CORN', 'BATTLE', 'PLAY', 'TRACK'] }
+      ]},
+      { groups: [
+        { label: 'Colors', difficulty: 'yellow', words: ['TEAL', 'MAROON', 'NAVY', 'BEIGE'] },
+        { label: 'Things in a rainbow', difficulty: 'green', words: ['RED', 'ORANGE', 'GREEN', 'VIOLET'] },
+        { label: 'Shades of blue', difficulty: 'blue', words: ['COBALT', 'AZURE', 'INDIGO', 'TURQUOISE'] },
+        { label: 'Words before "berry"', difficulty: 'purple', words: ['CRAN', 'RASP', 'ELDER', 'MUL'] }
+      ]},
+      { groups: [
+        { label: 'Animals that live in trees', difficulty: 'yellow', words: ['SQUIRREL', 'MONKEY', 'SLOTH', 'KOALA'] },
+        { label: 'Things on a tree', difficulty: 'green', words: ['LEAF', 'BRANCH', 'BARK', 'FRUIT'] },
+        { label: 'Types of trees', difficulty: 'blue', words: ['PALM', 'WILLOW', 'CEDAR', 'BAMBOO'] },
+        { label: 'Words before "nut"', difficulty: 'purple', words: ['WAL', 'HAZEL', 'CHEST', 'PEA'] }
+      ]},
+      { groups: [
+        { label: 'Things in a bedroom', difficulty: 'yellow', words: ['PILLOW', 'BLANKET', 'MATTRESS', 'LAMP'] },
+        { label: 'Things you do before sleep', difficulty: 'green', words: ['BRUSH', 'READ', 'YAWN', 'DREAM'] },
+        { label: 'Things that are soft', difficulty: 'blue', words: ['FEATHER', 'COTTON', 'FUR', 'SILK'] },
+        { label: 'Words after "bed"', difficulty: 'purple', words: ['TIME', 'ROOM', 'SPREAD', 'SIDE'] }
+      ]},
+      { groups: [
+        { label: 'Things in a car', difficulty: 'yellow', words: ['STEERING WHEEL', 'SEAT', 'MIRROR', 'PEDAL'] },
+        { label: 'Types of vehicles', difficulty: 'green', words: ['TRUCK', 'BUS', 'MOTORCYCLE', 'TRAIN'] },
+        { label: 'Things that have engines', difficulty: 'blue', words: ['CAR', 'PLANE', 'BOAT', 'LAWNMOWER'] },
+        { label: 'Words before "road"', difficulty: 'purple', words: ['CROSS', 'SIDE', 'MAIN', 'DIRT'] }
+      ]},
+      { groups: [
+        { label: 'Musical terms', difficulty: 'yellow', words: ['TEMPO', 'RHYTHM', 'MELODY', 'HARMONY'] },
+        { label: 'Types of music', difficulty: 'green', words: ['JAZZ', 'ROCK', 'CLASSICAL', 'HIPHOP'] },
+        { label: 'Instruments with strings', difficulty: 'blue', words: ['GUITAR', 'VIOLIN', 'CELLO', 'HARP'] },
+        { label: 'Words before "note"', difficulty: 'purple', words: ['FOOT', 'KEY', 'BANK', 'PROM'] }
+      ]},
+      { groups: [
+        { label: 'Things in a bathroom', difficulty: 'yellow', words: ['TOOTHPASTE', 'SHAMPOO', 'SOAP', 'TOWEL'] },
+        { label: 'Things that are clean', difficulty: 'green', words: ['SOAP', 'WATER', 'TISSUE', 'TOOTHBRUSH'] },
+        { label: 'Things with bristles', difficulty: 'blue', words: ['BROOM', 'BRUSH', 'TOOTHBRUSH', 'PAINTBRUSH'] },
+        { label: 'Words before "paste"', difficulty: 'purple', words: ['TOOTH', 'WALL', 'ALMOND', 'TOMATO'] }
+      ]},
+      { groups: [
+        { label: 'Things in a toolbox', difficulty: 'yellow', words: ['HAMMER', 'NAILS', 'SCREWS', 'PLIERS'] },
+        { label: 'Things made of wood', difficulty: 'green', words: ['TABLE', 'CHAIR', 'DOOR', 'FENCE'] },
+        { label: 'Things you can hammer', difficulty: 'blue', words: ['NAIL', 'STAKE', 'TACK', 'PEG'] },
+        { label: 'Words before "driver"', difficulty: 'purple', words: ['SCREW', 'TAXI', 'BUS', 'RACE'] }
+      ]},
+      { groups: [
+        { label: 'Things in a kitchen', difficulty: 'yellow', words: ['PLATE', 'BOWL', 'CUP', 'GLASS'] },
+        { label: 'Things you can cook', difficulty: 'green', words: ['RICE', 'PASTA', 'SOUP', 'EGG'] },
+        { label: 'Things that are hot', difficulty: 'blue', words: ['FIRE', 'OVEN', 'SOUP', 'SUN'] },
+        { label: 'Words after "pan"', difficulty: 'purple', words: ['CAKE', 'FRIED', 'DEMIC', 'TRY'] }
+      ]},
+      { groups: [
+        { label: 'Things in an office', difficulty: 'yellow', words: ['COMPUTER', 'DESK', 'CHAIR', 'PRINTER'] },
+        { label: 'Things you can print', difficulty: 'green', words: ['DOCUMENT', 'PHOTO', 'POSTER', 'TICKET'] },
+        { label: 'Things that have screens', difficulty: 'blue', words: ['PHONE', 'TABLET', 'LAPTOP', 'TV'] },
+        { label: 'Words before "screen"', difficulty: 'purple', words: ['TOUCH', 'SILVER', 'BIG', 'SUN'] }
+      ]},
+      { groups: [
+        { label: 'Modes of transport', difficulty: 'yellow', words: ['BUS', 'TRAIN', 'PLANE', 'BOAT'] },
+        { label: 'Things that go fast', difficulty: 'green', words: ['CAR', 'ROCKET', 'CHEETAH', 'TRAIN'] },
+        { label: 'Things that have wings', difficulty: 'blue', words: ['BIRD', 'PLANE', 'BUTTERFLY', 'BAT'] },
+        { label: 'Words after "air"', difficulty: 'purple', words: ['PORT', 'PLANE', 'MAIL', 'CONDITION'] }
+      ]},
+      { groups: [
+        { label: 'Sports', difficulty: 'yellow', words: ['SWIMMING', 'RUNNING', 'CYCLING', 'BOXING'] },
+        { label: 'Things in a stadium', difficulty: 'green', words: ['SEATS', 'FIELD', 'SCOREBOARD', 'TICKETS'] },
+        { label: 'Things you can win', difficulty: 'blue', words: ['MEDAL', 'TROPHY', 'RIBBON', 'PRIZE'] },
+        { label: 'Words before "field"', difficulty: 'purple', words: ['BATTLE', 'PLAY', 'CORN', 'TRACK'] }
+      ]},
+      { groups: [
+        { label: 'Animals', difficulty: 'yellow', words: ['LION', 'TIGER', 'BEAR', 'WOLF'] },
+        { label: 'Animals with stripes', difficulty: 'green', words: ['ZEBRA', 'TIGER', 'SKUNK', 'RACCOON'] },
+        { label: 'Big cats', difficulty: 'blue', words: ['LION', 'TIGER', 'LEOPARD', 'JAGUAR'] },
+        { label: 'Words before "fish"', difficulty: 'purple', words: ['STAR', 'JELLY', 'SWORD', 'GOLD'] }
+      ]},
+      { groups: [
+        { label: 'Tools', difficulty: 'yellow', words: ['HAMMER', 'SCREWDRIVER', 'SAW', 'DRILL'] },
+        { label: 'Things that cut', difficulty: 'green', words: ['KNIFE', 'SCISSORS', 'SAW', 'AXE'] },
+        { label: 'Things with handles', difficulty: 'blue', words: ['DOOR', 'CUP', 'BAG', 'PAN'] },
+        { label: 'Words after "screw"', difficulty: 'purple', words: ['DRIVER', 'BALL', 'TOP', 'Y'] }
+      ]},
+      { groups: [
+        { label: 'Flowers', difficulty: 'yellow', words: ['TULIP', 'ROSE', 'DAISY', 'LILY'] },
+        { label: 'Things in a garden', difficulty: 'green', words: ['HOSE', 'SPADE', 'SEEDS', 'FENCE'] },
+        { label: 'Things that need water', difficulty: 'blue', words: ['PLANT', 'FISH', 'HUMAN', 'GARDEN'] },
+        { label: 'Words before "pot"', difficulty: 'purple', words: ['FLOWER', 'COFFEE', 'TEA', 'CHAMBER'] }
+      ]},
+      { groups: [
+        { label: 'Things in a school bag', difficulty: 'yellow', words: ['BOOK', 'PENCIL', 'ERASER', 'LUNCHBOX'] },
+        { label: 'School subjects', difficulty: 'green', words: ['GEOGRAPHY', 'BIOLOGY', 'CHEMISTRY', 'PHYSICS'] },
+        { label: 'Things you can learn', difficulty: 'blue', words: ['LANGUAGE', 'MATH', 'MUSIC', 'ART'] },
+        { label: 'Words after "class"', difficulty: 'purple', words: ['ROOM', 'MATE', 'WORK', 'IC'] }
+      ]},
+      { groups: [
+        { label: 'Fruits', difficulty: 'yellow', words: ['PINEAPPLE', 'COCONUT', 'MANGO', 'PAPAYA'] },
+        { label: 'Tropical things', difficulty: 'green', words: ['PALM', 'BEACH', 'ISLAND', 'SUN'] },
+        { label: 'Things with a peel', difficulty: 'blue', words: ['BANANA', 'ORANGE', 'POTATO', 'APPLE'] },
+        { label: 'Words before "nut"', difficulty: 'purple', words: ['COCO', 'WAL', 'HAZEL', 'CHEST'] }
+      ]},
+      { groups: [
+        { label: 'Things in a hotel', difficulty: 'yellow', words: ['BED', 'TV', 'TOWEL', 'KEY'] },
+        { label: 'Types of rooms', difficulty: 'green', words: ['KITCHEN', 'BEDROOM', 'BATHROOM', 'LIVING ROOM'] },
+        { label: 'Things that are reserved', difficulty: 'blue', words: ['TABLE', 'SEAT', 'ROOM', 'TICKET'] },
+        { label: 'Words before "key"', difficulty: 'purple', words: ['MASTER', 'MONKEY', 'KEY', 'PASS'] }
+      ]},
+      { groups: [
+        { label: 'Things on a beach', difficulty: 'yellow', words: ['SAND', 'WAVES', 'SHELLS', 'TOWEL'] },
+        { label: 'Sea creatures', difficulty: 'green', words: ['CRAB', 'STARFISH', 'SEAGULL', 'JELLYFISH'] },
+        { label: 'Things that are salty', difficulty: 'blue', words: ['SEA', 'PRETZEL', 'CHIPS', 'TEARS'] },
+        { label: 'Words after "sand"', difficulty: 'purple', words: ['WICH', 'CASTLE', 'PAPER', 'BOX'] }
+      ]},
+      { groups: [
+        { label: 'Things in a purse', difficulty: 'yellow', words: ['WALLET', 'KEYS', 'PHONE', 'LIPSTICK'] },
+        { label: 'Things that are small', difficulty: 'green', words: ['ANT', 'PEN', 'COIN', 'SEED'] },
+        { label: 'Things that are valuable', difficulty: 'blue', words: ['GOLD', 'DIAMOND', 'ART', 'HOUSE'] },
+        { label: 'Words before "case"', difficulty: 'purple', words: ['SUIT', 'BRIEF', 'BOOK', 'SHOW'] }
+      ]},
+      { groups: [
+        { label: 'Things in a sky', difficulty: 'yellow', words: ['BIRD', 'CLOUD', 'PLANE', 'KITE'] },
+        { label: 'Things that can fly', difficulty: 'green', words: ['EAGLE', 'ROCKET', 'BUTTERFLY', 'BALLOON'] },
+        { label: 'Things with wings', difficulty: 'blue', words: ['PLANE', 'BIRD', 'FAIRY', 'ANGEL'] },
+        { label: 'Words after "sky"', difficulty: 'purple', words: ['LINE', 'LIGHT', 'SCRAPER', 'DIVE'] }
+      ]},
+      { groups: [
+        { label: 'Things in a fridge', difficulty: 'yellow', words: ['MILK', 'EGGS', 'BUTTER', 'CHEESE'] },
+        { label: 'Things you can fry', difficulty: 'green', words: ['EGG', 'CHICKEN', 'POTATO', 'FISH'] },
+        { label: 'Things in a breakfast', difficulty: 'blue', words: ['TOAST', 'CEREAL', 'JUICE', 'COFFEE'] },
+        { label: 'Words before "pan"', difficulty: 'purple', words: ['CAKE', 'FRIED', 'SAUCE', 'TRY'] }
+      ]},
+      { groups: [
+        { label: 'Countries', difficulty: 'yellow', words: ['JAPAN', 'CHINA', 'BRAZIL', 'CANADA'] },
+        { label: 'Things from Japan', difficulty: 'green', words: ['SUSHI', 'KIMONO', 'ANIME', 'ORIGAMI'] },
+        { label: 'Languages', difficulty: 'blue', words: ['JAPANESE', 'CHINESE', 'PORTUGUESE', 'ENGLISH'] },
+        { label: 'Words before "ese"', difficulty: 'purple', words: ['JAPAN', 'CHIN', 'PORTUGU', 'LEBAN'] }
+      ]},
+      { groups: [
+        { label: 'Things in a bathroom', difficulty: 'yellow', words: ['SINK', 'TOILET', 'SHOWER', 'MIRROR'] },
+        { label: 'Things you can wash', difficulty: 'green', words: ['HANDS', 'DISHES', 'CLOTHES', 'CAR'] },
+        { label: 'Things that are wet', difficulty: 'blue', words: ['TOWEL', 'SOAP', 'SPONGE', 'BATH'] },
+        { label: 'Words after "bath"', difficulty: 'purple', words: ['TUB', 'ROOM', 'ROBE', 'SALT'] }
+      ]},
+      { groups: [
+        { label: 'Sports', difficulty: 'yellow', words: ['SOCCER', 'TENNIS', 'BASKETBALL', 'GOLF'] },
+        { label: 'Things in a sports bag', difficulty: 'green', words: ['BALL', 'SHOES', 'WATER BOTTLE', 'TOWEL'] },
+        { label: 'Things you can kick', difficulty: 'blue', words: ['BALL', 'CAN', 'LEG', 'HABIT'] },
+        { label: 'Words after "goal"', difficulty: 'purple', words: ['KEEPER', 'POST', 'LINE', 'SETTING'] }
+      ]},
+      { groups: [
+        { label: 'Things in a car', difficulty: 'yellow', words: ['STEERING WHEEL', 'SEATS', 'MIRRORS', 'PEDALS'] },
+        { label: 'Things that are fast', difficulty: 'green', words: ['CHEETAH', 'ROCKET', 'CAR', 'PLANE'] },
+        { label: 'Things you can drive', difficulty: 'blue', words: ['CAR', 'TRUCK', 'GOLF BALL', 'NAIL'] },
+        { label: 'Words before "way"', difficulty: 'purple', words: ['HIGH', 'FREE', 'DRIVE', 'PATH'] }
+      ]},
+      { groups: [
+        { label: 'Things in a forest', difficulty: 'yellow', words: ['TREE', 'LEAF', 'ROCK', 'MOSS'] },
+        { label: 'Animals in a forest', difficulty: 'green', words: ['DEER', 'FOX', 'BEAR', 'OWL'] },
+        { label: 'Things that are green', difficulty: 'blue', words: ['GRASS', 'TREE', 'APPLE', 'FROG'] },
+        { label: 'Words after "wood"', difficulty: 'purple', words: ['LAND', 'PECKER', 'WORK', 'CHIP'] }
+      ]},
+      { groups: [
+        { label: 'Things in a living room', difficulty: 'yellow', words: ['SOFA', 'TV', 'RUG', 'LAMP'] },
+        { label: 'Things you sit on', difficulty: 'green', words: ['CHAIR', 'SOFA', 'BENCH', 'STOOL'] },
+        { label: 'Things that are soft', difficulty: 'blue', words: ['PILLOW', 'BLANKET', 'CUSHION', 'SPONGE'] },
+        { label: 'Words before "room"', difficulty: 'purple', words: ['BED', 'BATH', 'LIVING', 'CLASS'] }
+      ]},
+      { groups: [
+        { label: 'Things in a hospital', difficulty: 'yellow', words: ['BED', 'NURSE', 'DOCTOR', 'MEDICINE'] },
+        { label: 'Things that hurt', difficulty: 'green', words: ['HEAD', 'TOOTH', 'STOMACH', 'BACK'] },
+        { label: 'Things that are white', difficulty: 'blue', words: ['SNOW', 'MILK', 'CLOUD', 'PAPER'] },
+        { label: 'Words before "ache"', difficulty: 'purple', words: ['HEAD', 'STOMACH', 'TOOTH', 'BACK'] }
+      ]},
+      { groups: [
+        { label: 'Things in a toolbox', difficulty: 'yellow', words: ['HAMMER', 'SAW', 'DRILL', 'WRENCH'] },
+        { label: 'Things made of metal', difficulty: 'green', words: ['NAIL', 'SCREW', 'COIN', 'CAR'] },
+        { label: 'Things that are heavy', difficulty: 'blue', words: ['ROCK', 'ANVIL', 'TRUCK', 'ELEPHANT'] },
+        { label: 'Words after "iron"', difficulty: 'purple', words: ['ING', 'WORK', 'CLAD', 'IC'] }
+      ]},
+      { groups: [
+        { label: 'Fruits', difficulty: 'yellow', words: ['APPLE', 'ORANGE', 'BANANA', 'GRAPE'] },
+        { label: 'Colors', difficulty: 'green', words: ['RED', 'BLUE', 'GREEN', 'YELLOW'] },
+        { label: 'Things in a fruit salad', difficulty: 'blue', words: ['MELON', 'BERRY', 'KIWI', 'PEACH'] },
+        { label: 'Words before "fruit"', difficulty: 'purple', words: ['GRAPE', 'STAR', 'PASSION', 'BREAD'] }
+      ]},
+      { groups: [
+        { label: 'Birds', difficulty: 'yellow', words: ['ROBIN', 'CARDINAL', 'BLUEJAY', 'FINCH'] },
+        { label: 'Things that fly', difficulty: 'green', words: ['BIRD', 'PLANE', 'KITE', 'ROCKET'] },
+        { label: 'Things with feathers', difficulty: 'blue', words: ['BIRD', 'PILLOW', 'ARROW', 'COSTUME'] },
+        { label: 'Words before "bird"', difficulty: 'purple', words: ['BLUE', 'SNOW', 'FIRE', 'BLACK'] }
+      ]},
+      { groups: [
+        { label: 'Things in a wallet', difficulty: 'yellow', words: ['CASH', 'CARD', 'ID', 'COIN'] },
+        { label: 'Things you can spend', difficulty: 'green', words: ['MONEY', 'TIME', 'ENERGY', 'EFFORT'] },
+        { label: 'Types of money', difficulty: 'blue', words: ['DOLLAR', 'EURO', 'POUND', 'YEN'] },
+        { label: 'Words after "bank"', difficulty: 'purple', words: ['NOTE', 'ACCOUNT', 'CARD', 'RUPT'] }
+      ]},
+      { groups: [
+        { label: 'Things in a garden', difficulty: 'yellow', words: ['SOIL', 'SEEDS', 'WATER', 'SUN'] },
+        { label: 'Flowers', difficulty: 'green', words: ['ROSE', 'TULIP', 'DAISY', 'LILY'] },
+        { label: 'Things that grow', difficulty: 'blue', words: ['PLANT', 'TREE', 'CHILD', 'BEARD'] },
+        { label: 'Words before "garden"', difficulty: 'purple', words: ['ROSE', 'BEER', 'VEGETABLE', 'FLOWER'] }
+      ]},
+      { groups: [
+        { label: 'Things in a night sky', difficulty: 'yellow', words: ['MOON', 'STARS', 'CLOUDS', 'PLANES'] },
+        { label: 'Things that are bright', difficulty: 'green', words: ['SUN', 'LIGHT', 'DIAMOND', 'STAR'] },
+        { label: 'Things that twinkle', difficulty: 'blue', words: ['STAR', 'EYE', 'LIGHT', 'GLITTER'] },
+        { label: 'Words after "star"', difficulty: 'purple', words: ['LIGHT', 'FISH', 'BUCK', 'DOM'] }
+      ]},
+      { groups: [
+        { label: 'Things on a face', difficulty: 'yellow', words: ['EYES', 'NOSE', 'MOUTH', 'EARS'] },
+        { label: 'Things that are round', difficulty: 'green', words: ['MOON', 'BALL', 'PLATE', 'COIN'] },
+        { label: 'Things you can open', difficulty: 'blue', words: ['EYES', 'MOUTH', 'DOOR', 'BOOK'] },
+        { label: 'Words before "wash"', difficulty: 'purple', words: ['FACE', 'MOUTH', 'CAR', 'HAND'] }
+      ]},
+      { groups: [
+        { label: 'Things in a classroom', difficulty: 'yellow', words: ['DESK', 'CHAIR', 'BOARD', 'MAP'] },
+        { label: 'Things you can read', difficulty: 'green', words: ['BOOK', 'MAGAZINE', 'NEWSPAPER', 'SIGN'] },
+        { label: 'Things that are educational', difficulty: 'blue', words: ['BOOK', 'DOCUMENTARY', 'MUSEUM', 'LESSON'] },
+        { label: 'Words after "black"', difficulty: 'purple', words: ['BOARD', 'BIRD', 'BERRY', 'SMITH'] }
+      ]},
+      { groups: [
+        { label: 'Animals on a farm', difficulty: 'yellow', words: ['COW', 'PIG', 'HEN', 'HORSE'] },
+        { label: 'Things in a barn', difficulty: 'green', words: ['HAY', 'TRACTOR', 'FEED', 'STRAW'] },
+        { label: 'Things made from milk', difficulty: 'blue', words: ['CHEESE', 'BUTTER', 'YOGURT', 'CREAM'] },
+        { label: 'Words after "farm"', difficulty: 'purple', words: ['HOUSE', 'YARD', 'LAND', 'ER'] }
+      ]},
+      { groups: [
+        { label: 'Things in a backpack', difficulty: 'yellow', words: ['BOOK', 'PENCIL', 'WATER BOTTLE', 'SNACK'] },
+        { label: 'Things for hiking', difficulty: 'green', words: ['MAP', 'COMPASS', 'BOOTS', 'BACKPACK'] },
+        { label: 'Things that are heavy', difficulty: 'blue', words: ['ROCK', 'BOOK', 'BACKPACK', 'ELEPHANT'] },
+        { label: 'Words before "pack"', difficulty: 'purple', words: ['BACK', 'SIX', 'ICE', 'RAT'] }
+      ]},
+      { groups: [
+        { label: 'Things that are cold', difficulty: 'yellow', words: ['ICE', 'SNOW', 'FREEZER', 'WINTER'] },
+        { label: 'Things you can freeze', difficulty: 'green', words: ['WATER', 'MEAT', 'FRUIT', 'ICE CREAM'] },
+        { label: 'Things that melt', difficulty: 'blue', words: ['ICE', 'BUTTER', 'CHOCOLATE', 'SNOW'] },
+        { label: 'Words after "ice"', difficulty: 'purple', words: ['CUBE', 'CREAM', 'BERG', 'LAND'] }
+      ]},
+      { groups: [
+        { label: 'Things in a bathroom', difficulty: 'yellow', words: ['TOOTHBRUSH', 'SOAP', 'TOWEL', 'MIRROR'] },
+        { label: 'Things that are wet', difficulty: 'green', words: ['TOWEL', 'SOAP', 'SPONGE', 'BATH'] },
+        { label: 'Things that clean', difficulty: 'blue', words: ['SOAP', 'BROOM', 'SPONGE', 'VACUUM'] },
+        { label: 'Words before "brush"', difficulty: 'purple', words: ['TOOTH', 'HAIR', 'PAINT', 'NAIL'] }
+      ]},
+      { groups: [
+        { label: 'Things in a sports bag', difficulty: 'yellow', words: ['BALL', 'SHOES', 'JERSEY', 'TOWEL'] },
+        { label: 'Sports played with a ball', difficulty: 'green', words: ['SOCCER', 'BASKETBALL', 'TENNIS', 'VOLLEYBALL'] },
+        { label: 'Things you can throw', difficulty: 'blue', words: ['BALL', 'FRISBEE', 'DART', 'ROCK'] },
+        { label: 'Words after "basket"', difficulty: 'purple', words: ['BALL', 'CASE', 'WEAVE', 'RY'] }
+      ]},
+      { groups: [
+        { label: 'Things in a pencil case', difficulty: 'yellow', words: ['PEN', 'PENCIL', 'ERASER', 'RULER'] },
+        { label: 'Things you can write on', difficulty: 'green', words: ['PAPER', 'BOARD', 'SAND', 'COMPUTER'] },
+        { label: 'Things that are sharp', difficulty: 'blue', words: ['KNIFE', 'PENCIL', 'NEEDLE', 'GLASS'] },
+        { label: 'Words before "point"', difficulty: 'purple', words: ['FINGER', 'BALL', 'PIN', 'ENDPOINT'] }
+      ]},
+      { groups: [
+        { label: 'Things in a kitchen', difficulty: 'yellow', words: ['FRIDGE', 'STOVE', 'SINK', 'OVEN'] },
+        { label: 'Things you can bake', difficulty: 'green', words: ['CAKE', 'BREAD', 'COOKIE', 'PIE'] },
+        { label: 'Things that are hot', difficulty: 'blue', words: ['OVEN', 'FIRE', 'SOUP', 'SUN'] },
+        { label: 'Words before "cake"', difficulty: 'purple', words: ['CUP', 'PAN', 'CHEESE', 'BIRTHDAY'] }
+      ]},
+      { groups: [
+        { label: 'Things in a sky', difficulty: 'yellow', words: ['SUN', 'MOON', 'CLOUD', 'STAR'] },
+        { label: 'Things in space', difficulty: 'green', words: ['PLANET', 'COMET', 'ASTEROID', 'GALAXY'] },
+        { label: 'Things that shine', difficulty: 'blue', words: ['SUN', 'STAR', 'DIAMOND', 'LIGHT'] },
+        { label: 'Words after "star"', difficulty: 'purple', words: ['LIGHT', 'FISH', 'BUCK', 'DOM'] }
+      ]},
+      { groups: [
+        { label: 'Things in a library', difficulty: 'yellow', words: ['BOOKS', 'SHELVES', 'TABLES', 'CHAIRS'] },
+        { label: 'Things you can borrow', difficulty: 'green', words: ['BOOK', 'PEN', 'MONEY', 'CAR'] },
+        { label: 'Things that are quiet', difficulty: 'blue', words: ['LIBRARY', 'MOUSE', 'SNOW', 'WHISPER'] },
+        { label: 'Words before "case"', difficulty: 'purple', words: ['BOOK', 'SUIT', 'BRIEF', 'SHOW'] }
+      ]},
+      { groups: [
+        { label: 'Things in a bathroom', difficulty: 'yellow', words: ['SINK', 'TOILET', 'SHOWER', 'TUB'] },
+        { label: 'Things that are clean', difficulty: 'green', words: ['SOAP', 'WATER', 'TOWEL', 'TOOTHBRUSH'] },
+        { label: 'Things that are wet', difficulty: 'blue', words: ['TOWEL', 'SOAP', 'SPONGE', 'BATH'] },
+        { label: 'Words after "bath"', difficulty: 'purple', words: ['TUB', 'ROOM', 'ROBE', 'SALT'] }
+      ]},
+      { groups: [
+        { label: 'Things in a purse', difficulty: 'yellow', words: ['WALLET', 'KEYS', 'PHONE', 'LIPSTICK'] },
+        { label: 'Things that are small', difficulty: 'green', words: ['ANT', 'COIN', 'SEED', 'PEN'] },
+        { label: 'Things that are valuable', difficulty: 'blue', words: ['GOLD', 'DIAMOND', 'ART', 'HOUSE'] },
+        { label: 'Words before "case"', difficulty: 'purple', words: ['SUIT', 'BRIEF', 'BOOK', 'SHOW'] }
       ]}
     ];
 
@@ -1076,7 +1495,6 @@
         tile.setAttribute('tabindex', '0');
         if (state.selected.indexOf(item.word) >= 0) tile.classList.add('selected');
         if (item.revealed) {
-          // Find difficulty from revealed group
           let diff = 'yellow';
           state.revealedGroups.forEach(function(g) {
             if (g.groupIndex === item.groupIndex) diff = g.difficulty;

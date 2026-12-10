@@ -960,25 +960,22 @@
     'use strict';
 
     // ============================================================
-    // CUPCAKE IMAGES
-    // Replace the emoji values with your own image URLs, e.g.:
-    //   { value: 2,   img: 'img/cupcake-2.png',   emoji: '🧁' }
-    // The game will use `img` if set, otherwise fall back to `emoji`.
+    // CUPCAKE IMAGES (UPDATED WITH CLICKCOOKIES IMAGE URLS)
     // ============================================================
     const CUPCAKE_IMAGES = [
-      { value: 2,    emoji: '🧁', img: null },
-      { value: 4,    emoji: '🧁', img: null },
-      { value: 8,    emoji: '🎂', img: null },
-      { value: 16,   emoji: '🍰', img: null },
-      { value: 32,   emoji: '🥧', img: null },
-      { value: 64,   emoji: '🍩', img: null },
-      { value: 128,  emoji: '🍪', img: null },
-      { value: 256,  emoji: '🍫', img: null },
-      { value: 512,  emoji: '🍮', img: null },
-      { value: 1024, emoji: '🍨', img: null },
-      { value: 2048, emoji: '👑', img: null },
-      { value: 4096, emoji: '💎', img: null },
-      { value: 8192, emoji: '⭐', img: null }
+      { value: 2,    emoji: '🧁', img: '/images/cupcake-2.png' },
+      { value: 4,    emoji: '🧁', img: '/images/cupcake-4.png' },
+      { value: 8,    emoji: '🎂', img: '/images/cupcake-8.png' },
+      { value: 16,   emoji: '🍰', img: '/images/cupcake-16.png' },
+      { value: 32,   emoji: '🥧', img: '/images/cupcake-32.png' },
+      { value: 64,   emoji: '🍩', img: '/images/cupcake-64.png' },
+      { value: 128,  emoji: '🍪', img: '/images/cupcake-128.png' },
+      { value: 256,  emoji: '🍫', img: '/images/cupcake-256.png' },
+      { value: 512,  emoji: '🍮', img: '/images/cupcake-512.png' },
+      { value: 1024, emoji: '🍨', img: '/images/cupcake-1024.png' },
+      { value: 2048, emoji: '👑', img: '/images/cupcake-2048.png' },
+      { value: 4096, emoji: '💎', img: '/images/cupcake-4096.png' },
+      { value: 8192, emoji: '⭐', img: '/images/cupcake-8192.png' }
     ];
 
     function getCupcakeForValue(value) {
@@ -1079,6 +1076,14 @@
               img.style.maxWidth = '80%';
               img.style.maxHeight = '65%';
               img.style.objectFit = 'contain';
+              // Fallback to emoji if image fails to load
+              img.onerror = function() {
+                img.style.display = 'none';
+                const emoji = document.createElement('span');
+                emoji.className = 'tile-img';
+                emoji.textContent = cupcake.emoji;
+                inner.insertBefore(emoji, inner.firstChild);
+              };
               inner.appendChild(img);
             } else {
               const emoji = document.createElement('span');
